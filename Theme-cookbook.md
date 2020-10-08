@@ -33,3 +33,21 @@ battery-rows:
 ```
 
 ![image](https://user-images.githubusercontent.com/1299821/95456406-902fbe80-096f-11eb-91ee-aa222171b8b3.png)
+
+## Put a custom secodary-info text in entities that have a battery
+```
+custom-secondary:
+  card-mod-theme: custom-secondary
+  card-mod-row-yaml: |
+    hui-generic-entity-row$: |
+      {% set battery = state_attr(config.entity, 'battery') or state_attr(config.entity, 'battery_level') %}
+      {% if battery %}
+        .info.text-content::after {
+          content: "{{battery}}%";
+          display: block;
+            color: var(--secondary-text-color);
+        }
+      {% endif %}
+```
+![image](https://user-images.githubusercontent.com/1299821/95458066-ff0e1700-0971-11eb-850a-c3a0505177f5.png)
+`.info.text-content` will select only rows that don't already have a secondary-info row.
