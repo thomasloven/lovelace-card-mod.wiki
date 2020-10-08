@@ -15,3 +15,21 @@ With only one view
 
 With multiple views
 ![image](https://user-images.githubusercontent.com/1299821/95455284-e865c100-096d-11eb-91c6-d048664e4514.png)
+
+
+## Display battery level in background of entities with `battery` or `battery_level` attributes
+```yaml
+battery-rows:
+  card-mod-theme: battery-rows
+
+  card-mod-row: |
+    :host {
+      display: block;
+      {% set battery = state_attr(config.entity, 'battery') or state_attr(config.entity, 'battery_level') %}
+      {% if battery %}
+        background: linear-gradient(to right, rgba(0,255,0,0.5), {{battery}}%, white {{battery}}%);
+      {% endif %}
+    }
+```
+
+![image](https://user-images.githubusercontent.com/1299821/95456406-902fbe80-096f-11eb-91ee-aa222171b8b3.png)
