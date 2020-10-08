@@ -1,0 +1,170 @@
+The Theme support is a powerful feature of card-mod.
+
+Not only does it allow you to mod cards, badges, glance buttons and rows **globally* without having to apply the styles manually to every item, but it also allows you to apply styles to many more elements of the interface - even outside of lovelace.
+
+## Getting started
+
+To get started, you need themes enabled in Home Assistant.
+
+The best way to do this is to create a new `/config/themes/` directory, and then add the following to your `configuration.yaml`
+
+```yaml
+frontend:
+  themes: !include_dir_merge_named themes/
+```
+
+After restarting Home Assistant, you can place theme files in that directory, load them with the `frontend.reload_themes` service:
+
+![image](https://user-images.githubusercontent.com/1299821/95438517-ae3cf500-0956-11eb-8f35-7d428d589a30.png)
+
+and then select the theme you want in your profile settings:
+
+![image](https://user-images.githubusercontent.com/1299821/95438595-cad92d00-0956-11eb-88e3-2e49ba88b027.png)
+
+
+Theme files are normally yaml documents, which contain settings for the many themeable variables available in Home Assistant, Eg:
+
+`/config/themes/red.yaml`
+```
+red-theme:
+  primary-color: red
+  primary-text-color: white
+  ha-card-border-radius: 20
+```
+
+![image](https://user-images.githubusercontent.com/1299821/95438966-4935cf00-0957-11eb-9162-0185ddeb0f0d.png)
+
+Note that the theme name must be on the first row, and the rest should be indented one level.
+
+## Basic card-mod theme
+
+To make a card-mod theme, the most important thing is this:
+
+**The theme must have a `card-mod-theme` variable set to the name of the theme.**
+
+`/config/themes/red.yaml`
+```
+red-theme:
+  card-mod-theme: red-theme
+  primary-color: red
+  primary-text-color: white
+  ha-card-border-radius: 20
+```
+
+Once `card-mod-theme` is set, we're ready to do some really powerful things.
+
+To apply the basic functionality of card-mod globally, you can use the `card-mod-<thing>` variables, where `<thing>` is `card`, `row`, `glance` or `badge`.
+
+For example, say you want a border around every row in an entities card, you may do something like this:
+
+```yaml
+type: entities
+entities:
+  - entity: light.bed_light
+    style: |
+      :host {
+        display: block;
+        border: 1px solid black;
+      }
+  - entity: light.ceiling_lights
+    style: |
+      :host {
+        display: block;
+        border: 1px solid black;
+      }
+  - entity: light.kitchen_lights
+    style: |
+      :host {
+        display: block;
+        border: 1px solid black;
+      }
+```
+
+This can now be added to our theme instead:
+
+```yaml
+red-theme:
+  card-mod-theme: red-theme
+  ...
+  card-mod-row: |
+    :host {
+      display: block;
+      border: 1px solid black;
+    }
+```
+And now every row in every glance card has a nice black border:
+![image](https://user-images.githubusercontent.com/1299821/95440605-6f5c6e80-0959-11eb-8065-f34455509d7b.png)
+
+Note that the `card-mod-<thing>` variables contain **strings** containing CSS code, and must start with `|` or `>` and be indented at least one step.
+
+Just like normal, you can use Jinja2 templating to process the styles:
+
+```yaml
+red-theme:
+  card-mod-theme: red-theme
+  ...
+    card-mod-row: |
+        :host {
+            display: block;
+            border: 1px solid {% if is_state(config.entity, 'on') %} red {% else %} black {% endif %};
+        }
+```
+
+![image](https://user-images.githubusercontent.com/1299821/95449494-29a5a300-0965-11eb-870b-b1844bfd4d88.png)
+
+## Classes
+Since version 2.0.2 Card-mod lets you set a CSS class to cards, rows, badges and glance buttons. You can then use this in your theme:
+
+```yaml
+red-theme:
+  card-mod-theme: red-theme
+  ...
+    card-mod-row: |
+        ...
+        :host(.teal) {
+          background: teal;
+        }
+        :host(.purple) {
+          background: purple;
+        }
+```
+
+```yaml
+type: entities
+entities:
+  - entity: light.bed_light
+  - entity: light.ceiling_lights
+    class: teal
+  - entity: light.kitchen_lights
+    class: purple
+```
+
+![image](https://user-images.githubusercontent.com/1299821/95453142-9e2f1080-096a-11eb-81b4-edd5268c0745.png)
+
+## Navigating the ShadowDOM
+Just like with card-mod styles applied to a card, you can traverse the ShadowDOM structure of the thing you want to style.
+
+To do this, you need to specify the variable `card-mod-<thing>-yaml`, and then the syntax is exactly the same, e.g:
+
+```yaml
+red-theme:
+  card-mod-theme: red-theme
+  ...
+  card-mod-row-yaml: |
+    "*:first-child$": |
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(359deg);
+        }
+      }
+      state-badge {
+        {% if config.entity.startswith('fan.') and is_state(config.entity, 'on') %}
+        animation: spin 5s infinite linear;
+        {% endif %}
+      }
+```
+
+Note that while the value of the `card-mod-<thing>-yaml` variable is actually yaml, as far as the theme is concerned it MUST be a string, which in turn contains more strings.
