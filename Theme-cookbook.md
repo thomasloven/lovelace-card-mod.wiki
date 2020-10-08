@@ -82,7 +82,7 @@ custom-secondary:
         .info.text-content::after {
           content: "{{battery}}%";
           display: block;
-            color: var(--secondary-text-color);
+          color: var(--secondary-text-color);
         }
       {% endif %}
 ```
