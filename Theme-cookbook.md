@@ -18,7 +18,122 @@ With multiple views
 
 ![image](https://user-images.githubusercontent.com/1299821/95455284-e865c100-096d-11eb-91c6-d048664e4514.png)
 
-
+## Compact header
+⚠️ This is advanced, make sure you fully understand it before modifying it.
+```
+compact-header:
+  card-mod-theme: compact-header
+  card-mod-root-yaml: |
+    paper-tabs:
+      $: |
+        .not-visible {
+          display: none;
+        }
+    "ha-app-layout":
+      $: |
+        #contentContainer {
+          padding-top: 70px;
+        }
+    .: |
+      app-toolbar {
+        height: 0;
+      }
+      .edit-mode, app-header, app-toolbar {
+        background-color: var(--primary-background-color) !important;
+        color: var(--primary-text-color) !important;
+      }
+      app-header.edit-mode {
+        border-bottom: 2px var(--primary-color) solid;
+        padding-bottom: 10px;
+      }
+      app-header[shadow] > ::before {
+        box-shadow: inset 0px 5px 6px -3px rgba(0, 0, 0, 0.3);
+      }
+      #add-view ha-svg-icon {
+        background-color: var(--primary-color) !important;
+        color: #EEE !important;
+        border-radius: 5px !important;
+      }
+      .edit-icon {
+        color: var(--primary-color) !important;
+      }
+      mwc-icon-button[label="Start conversation"] {
+        top: 0;
+        right: calc(48px * 1);
+        z-index: 2;
+        position: absolute;
+      }
+      mwc-icon-button[title="Help"] {
+        top: 0;
+        right: calc(48px * 2);
+        position: absolute;
+        z-index: 2;
+      }
+      mwc-icon-button[title="Close"] {
+        top: 0;
+        left: 0;
+        position: absolute;
+        z-index: 2;
+      }
+      mwc-icon-button#add-view {
+        position: fixed;
+        right: calc(48px * 1);
+      }
+      ha-button-menu {
+        top: 0;
+        right: 0;
+        z-index: 2;
+        margin-left: 5px;
+        position: absolute;
+      }
+      app-toolbar > [main-title] {
+        display: none;
+      }
+      menu-button[style="visibility: hidden;"] {
+        display: none;
+      }
+      ha-menu-button {
+        z-index: 2;
+        top: 24px;
+      }
+      paper-tabs {
+        --paper-tabs-selection-bar-color: var(--primary-color) !important;
+        margin-left: 48px !important;
+      }
+      paper-tab[aria-selected="true"] > ha-icon {
+        color: var(--primary-color) !important;
+      }
+      paper-tab[aria-selected="true"] {
+        color: var(--primary-color) !important;
+      }
+      @media (orientation: portrait) {
+        paper-tabs {
+          margin-left: 64px !important;
+          margin-right: 32px !important;
+        }
+        ch-header > paper-tabs,
+        app-header.edit-mode > * > paper-tabs {
+          margin-left: 10px !important;
+          margin-right: 10px !important;
+        }
+      }
+      ch-header > ha-button-menu {
+        top: unset;
+      }
+      ch-header > paper-tabs,
+      app-header.edit-mode > paper-tabs {
+        margin-left: 0;
+      }
+      app-toolbar a {
+        color: var(--primary-text-color) !important;
+      }
+```
+With only one view:  
+![image](https://user-images.githubusercontent.com/10727862/95508102-55c22380-0967-11eb-8b2e-dec8b922ce20.png)  
+With multiple views:
+![image](https://user-images.githubusercontent.com/10727862/95508175-712d2e80-0967-11eb-9511-2ecb6ba486d9.png)
+In edit mode:
+![image](https://user-images.githubusercontent.com/10727862/95508238-84d89500-0967-11eb-8c1a-8c478e46a707.png)
 ## Make header transparent and add background to everything
 
 ```yaml
