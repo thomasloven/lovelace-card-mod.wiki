@@ -50,4 +50,5 @@ custom-secondary:
       {% endif %}
 ```
 ![image](https://user-images.githubusercontent.com/1299821/95458066-ff0e1700-0971-11eb-850a-c3a0505177f5.png)
+
 `.info.text-content` will select only rows that don't already have a secondary-info row.
