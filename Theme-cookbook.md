@@ -17,6 +17,28 @@ With multiple views
 ![image](https://user-images.githubusercontent.com/1299821/95455284-e865c100-096d-11eb-91c6-d048664e4514.png)
 
 
+## Make header transparent and add background to everything
+
+```yaml
+transparent-header:
+  card-mod-theme: transparent-header
+   card-mod-root: |
+    ha-app-layout {
+      background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTR-Hllcy5CR5U90nMlW8bZA_VM7w4VlP2lZg&usqp=CAU");
+    }
+    app-header {
+      background: rgba(0,0,0,0.5) !important;
+    }
+    app-toolbar {
+      background: none !important;
+    }
+```
+
+![image](https://user-images.githubusercontent.com/1299821/95466627-d3dcf500-097c-11eb-95f3-30c687a9b462.png)
+
+Note: `app-header` and `app-toolbar` overlap, so if you make both of them transparent, things will look weird. Better to make one have no background.
+Note2: the `--lovelace-background` variable applies a background to the view, but the header is outside of the view, so you can't use that to get a background behind it - unless you also move it 🤔 
+
 ## Display battery level in background of entities with `battery` or `battery_level` attributes
 ```yaml
 battery-rows:
