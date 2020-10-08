@@ -161,10 +161,11 @@ Note2: the `--lovelace-background` variable applies a background to the view, bu
 tabs-to-edge:
   card-mod-theme: tabs-to-edge
   card-mod-root-yaml: |
-    paper-tabs$: |
-      .not-visible {
-        display: none;
-      }
+    paper-tabs:
+      $: |
+        .not-visible {
+          display: none;
+        }
 ```
 ![image](https://user-images.githubusercontent.com/1299821/95467478-cbd18500-097d-11eb-9187-ff6ec2b0f837.png)
 
