@@ -11,9 +11,11 @@ no-header:
 ```
 
 With only one view
+
 ![image](https://user-images.githubusercontent.com/1299821/95455298-f0256580-096d-11eb-9866-2f8f4ba42d9c.png)
 
 With multiple views
+
 ![image](https://user-images.githubusercontent.com/1299821/95455284-e865c100-096d-11eb-91c6-d048664e4514.png)
 
 
@@ -38,6 +40,19 @@ transparent-header:
 
 Note: `app-header` and `app-toolbar` overlap, so if you make both of them transparent, things will look weird. Better to make one have no background.
 Note2: the `--lovelace-background` variable applies a background to the view, but the header is outside of the view, so you can't use that to get a background behind it - unless you also move it 🤔 
+
+## Remove unused space when chevrons are not needed in header
+```yaml
+tabs-to-edge:
+  card-mod-theme: tabs-to-edge
+  card-mod-root-yaml: |
+    paper-tabs$: |
+      .not-visible {
+        display: none;
+      }
+```
+![image](https://user-images.githubusercontent.com/1299821/95467478-cbd18500-097d-11eb-9187-ff6ec2b0f837.png)
+
 
 ## Display battery level in background of entities with `battery` or `battery_level` attributes
 ```yaml
