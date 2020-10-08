@@ -1,4 +1,4 @@
-## Remove header
+## Remove top part of header
 
 ```yaml
 no-header:
