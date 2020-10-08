@@ -264,3 +264,14 @@ fan-spinning:
         {% endif %}
       }
 ```
+## Force one column for cards
+```
+one-column:
+  card-mod-theme: one-column
+  card-mod-view: |
+    #columns {
+      flex-direction: column !important;
+      margin: 0 auto;
+      max-width: 500px;
+    }
+```
