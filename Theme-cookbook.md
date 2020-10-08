@@ -89,3 +89,36 @@ custom-secondary:
 ![image](https://user-images.githubusercontent.com/1299821/95458066-ff0e1700-0971-11eb-850a-c3a0505177f5.png)
 
 `.info.text-content` will select only rows that don't already have a secondary-info row.
+## Make fans spin while on
+```
+fan-spinning:
+  card-mod-theme: fan-spinning
+  card-mod-card: |
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(359deg);
+      }
+    }
+    ha-icon[data-domain="fan"][data-state="on"] {
+      animation: spin 4s infinite linear;
+    }
+  card-mod-row-yaml: |
+    "*:first-child":
+      $: |
+        @keyframes spin {
+          0% {
+            transform: rotate(0deg);
+          }
+          100% {
+            transform: rotate(359deg);
+          }
+        }
+        state-badge {
+          {% if config.entity.startswith('fan.') and is_state(config.entity, 'on') %}
+          animation: spin 4s infinite linear;
+          {% endif %}
+        }
+```
