@@ -1,3 +1,31 @@
+Note: If you mix a non-`-yaml` chunk with a `-yaml` chunk, substitute like this:
+### First section
+```
+  card-mod-root: |
+    app-toolbar {
+      display: none;
+    }
+```
+### Second section
+```
+  card-mod-root-yaml: |
+    paper-tabs$: |
+      .not-visible {
+        display: none;
+      }
+```
+### Mixed
+```
+  card-mod-root-yaml: |
+    paper-tabs$: |
+      .not-visible {
+        display: none;
+      }
+    .: |
+      app-toolbar {
+        display: none;
+      }
+```
 ## Remove top part of header
 
 ```yaml
@@ -139,7 +167,7 @@ In edit mode:
 ```yaml
 transparent-header:
   card-mod-theme: transparent-header
-   card-mod-root: |
+  card-mod-root: |
     ha-app-layout {
       background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn%3AANd9GcTR-Hllcy5CR5U90nMlW8bZA_VM7w4VlP2lZg&usqp=CAU");
     }
@@ -161,11 +189,10 @@ Note2: the `--lovelace-background` variable applies a background to the view, bu
 tabs-to-edge:
   card-mod-theme: tabs-to-edge
   card-mod-root-yaml: |
-    paper-tabs:
-      $: |
-        .not-visible {
-          display: none;
-        }
+    paper-tabs$: |
+      .not-visible {
+        display: none;
+      }
 ```
 ![image](https://user-images.githubusercontent.com/1299821/95467478-cbd18500-097d-11eb-9187-ff6ec2b0f837.png)
 
@@ -222,19 +249,18 @@ fan-spinning:
       animation: spin 4s infinite linear;
     }
   card-mod-row-yaml: |
-    "*:first-child":
-      $: |
-        @keyframes spin {
-          0% {
-            transform: rotate(0deg);
-          }
-          100% {
-            transform: rotate(359deg);
-          }
+    "*:first-child$": |
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
         }
-        state-badge {
-          {% if config.entity.startswith('fan.') and is_state(config.entity, 'on') %}
+        100% {
+          transform: rotate(359deg);
+        }
+      }
+      state-badge {
+        {% if config.entity.startswith('fan.') and is_state(config.entity, 'on') %}
           animation: spin 4s infinite linear;
-          {% endif %}
-        }
+        {% endif %}
+      }
 ```
