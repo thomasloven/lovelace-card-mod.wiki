@@ -163,6 +163,7 @@ one-column:
 
 ## Compact header
 ⚠️ This is advanced, make sure you fully understand it before modifying it. Also, this chunk is based off of a [card-mod theme](https://github.com/KTibow/lovelace-light-soft-ui-theme/blob/main/theme.yaml), and this chunk might not be regularly updated.
+This supports uncommenting various items to do stuff like moving it to the bottom, or hiding the overflow menu.
 ```
 compact-header:
   card-mod-theme: compact-header
@@ -172,10 +173,14 @@ compact-header:
         .not-visible {
           display: none;
         }
+        /*Uncomment this if you want the header on the bottom
+        #selectionBar {
+          bottom: unset !important;
+        }*/
     "ha-app-layout":
       $: |
         #contentContainer {
-          padding-top: 70px;
+          padding-top: 48px !important; /*Change this to 0px if you want the header on the bottom*/
         }
     .: |
       app-toolbar {
@@ -185,6 +190,11 @@ compact-header:
         background-color: var(--primary-background-color) !important;
         color: var(--primary-text-color) !important;
       }
+      /*Uncomment this if you want the header on the bottom
+      app-header {
+        top: calc(100vh - 48px) !important;
+      }
+      */
       app-header.edit-mode {
         border-bottom: 2px var(--primary-color) solid;
         padding-bottom: 10px;
@@ -228,6 +238,9 @@ compact-header:
         z-index: 2;
         margin-left: 5px;
         position: absolute;
+        /*Uncomment this out to hide the overflow menu
+        display: none;
+        */
       }
       app-toolbar > [main-title] {
         display: none;
