@@ -162,7 +162,7 @@ one-column:
 ```
 
 ## Compact header
-⚠️ This is advanced, make sure you fully understand it before modifying it.
+⚠️ This is advanced, make sure you fully understand it before modifying it. Also, this chunk is based off of a [card-mod theme](https://github.com/KTibow/lovelace-light-soft-ui-theme/blob/main/theme.yaml), and this chunk might not be regularly updated.
 ```
 compact-header:
   card-mod-theme: compact-header
