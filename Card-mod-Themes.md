@@ -92,7 +92,7 @@ red-theme:
       border: 1px solid black;
     }
 ```
-And now every row in every glance card has a nice black border:
+And now every row in every entities or glance card has a nice black border:
 ![image](https://user-images.githubusercontent.com/1299821/95440605-6f5c6e80-0959-11eb-8065-f34455509d7b.png)
 
 Note that the `card-mod-<thing>` variables contain **strings** containing CSS code, and must start with `|` or `>` and be indented at least one step.
