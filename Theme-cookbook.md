@@ -154,7 +154,7 @@ fan-spinning:
 one-column:
   card-mod-theme: one-column
   card-mod-view: |
-    "*:first-child$#columns" {
+    "hui-masonry-view$#columns" {
       flex-direction: column !important;
       margin: 0 auto;
       max-width: 500px;
