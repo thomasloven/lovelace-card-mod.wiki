@@ -168,20 +168,23 @@ This supports uncommenting various items to do stuff like moving it to the botto
 compact-header:
   card-mod-theme: compact-header
   card-mod-root-yaml: |
-    paper-tabs:
-      $: |
-        .not-visible {
-          display: none;
-        }
-        /*Uncomment this if you want the header on the bottom
-        #selectionBar {
-          bottom: unset !important;
-        }*/
-    "ha-app-layout":
-      $: |
-        #contentContainer {
-          padding-top: 48px !important; /*Change this to 0px if you want the header on the bottom*/
-        }
+    paper-tabs$: |
+      .not-visible {
+        display: none;
+      }
+      /*Uncomment this if you want the header on the bottom
+      #selectionBar {
+        bottom: unset !important;
+      }*/
+    ha-app-layout$: |
+      #contentContainer {
+        padding-top: 48px !important; /*Change this to 0px if you want the header on the bottom*/
+      }
+    ha-button-menu$mwc-menu$mwc-menu-surface$: |
+      .mdc-menu-surface {
+        margin: 10px;
+        box-shadow: var(--ha-card-box-shadow);
+      }
     .: |
       app-toolbar {
         height: 0;
@@ -192,7 +195,9 @@ compact-header:
       }
       /*Uncomment this if you want the header on the bottom
       app-header {
-        top: calc(100vh - 48px) !important;
+        top: calc(100vh - 60px) !important;
+        bottom: 60px;
+        position: absolute;
       }
       */
       app-header.edit-mode {
@@ -256,6 +261,9 @@ compact-header:
         --paper-tabs-selection-bar-color: var(--primary-color) !important;
         margin-left: 48px !important;
       }
+      app-toolbar:not(.edit-mode) > div > paper-tabs {
+        margin-left: 6px !important;
+      }
       paper-tab[aria-selected="true"] > ha-icon {
         color: var(--primary-color) !important;
       }
@@ -264,17 +272,27 @@ compact-header:
       }
       @media (orientation: portrait) {
         paper-tabs {
-          margin-left: 64px !important;
-          margin-right: 32px !important;
+          margin-left: 5px !important;
+          margin-right: 48px !important;
         }
-        ch-header > paper-tabs,
-        app-header.edit-mode > * > paper-tabs {
+        ch-header > paper-tabs {
           margin-left: 10px !important;
           margin-right: 10px !important;
+        }
+        mwc-icon-button[label="Start conversation"] {
+          display: none !important;
+        }
+        ha-menu-button {
+          display: none !important;
         }
       }
       ch-header > ha-button-menu {
         top: unset;
+      }
+      ch-header > ha-menu-button,
+      app-toolbar.edit-mode > ha-menu-button {
+        top: unset;
+        margin-left: unset;
       }
       ch-header > paper-tabs,
       app-header.edit-mode > paper-tabs {
