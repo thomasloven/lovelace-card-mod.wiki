@@ -310,4 +310,4 @@ With only one view:
 With multiple views:
 ![image](https://user-images.githubusercontent.com/10727862/95508175-712d2e80-0967-11eb-9511-2ecb6ba486d9.png)
 In edit mode:
-![image](https://user-images.githubusercontent.com/10727862/95508238-84d89500-0967-11eb-8c1a-8c478e46a707.png)
+![image](https://user-images.githubusercontent.com/10727862/96283867-a9e58d00-0f91-11eb-9baa-f943f2530157.png)
