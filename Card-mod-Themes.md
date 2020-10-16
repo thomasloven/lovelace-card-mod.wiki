@@ -2,6 +2,68 @@ The Theme support is a powerful feature of card-mod.
 
 Not only does it allow you to mod cards, badges, glance buttons and rows **globally* without having to apply the styles manually to every item, but it also allows you to apply styles to many more elements of the interface - even outside of lovelace.
 
+## How to add card-mod to a theme
+
+If you already have some themes set up, here's a quick summary for how to merge a theme:
+
+Original:
+```
+Google Light Theme:
+  # Header:
+  app-header-background-color: "#F8F8F8"
+  app-header-text-color: "#424242"
+  # Main Interface Colors
+  primary-color: "#5F9BEA"
+  light-primary-color: var(--primary-color)
+  primary-background-color: "#F8F8F8"
+  secondary-background-color: var(--primary-background-color)
+  divider-color: var(--primary-background-color)
+  # More stuff here that I cut out
+```
+Card-mod theme:
+```
+compact-header:
+  card-mod-theme: compact-header
+  # Header
+  card-mod-root-yaml: |
+    paper-tabs$: |
+      .not-visible {
+        display: none;
+      }
+      /*Uncomment this if you want the header on the bottom
+      #selectionBar {
+        bottom: unset !important;
+      }
+      */
+      /*More stuff I cut out*/
+```
+New theme:
+```
+Google Light Theme:
+  # Header:
+  app-header-background-color: "#F8F8F8"
+  app-header-text-color: "#424242"
+  # Main Interface Colors
+  primary-color: "#5F9BEA"
+  light-primary-color: var(--primary-color)
+  primary-background-color: "#F8F8F8"
+  secondary-background-color: var(--primary-background-color)
+  divider-color: var(--primary-background-color)
+  # More stuff here that I cut out
+  card-mod-theme: "Google Light Theme"
+  # Header
+  card-mod-root-yaml: |
+    paper-tabs$: |
+      .not-visible {
+        display: none;
+      }
+      /*Uncomment this if you want the header on the bottom
+      #selectionBar {
+        bottom: unset !important;
+      }
+      */
+      /*More stuff I cut out*/
+```
 ## Getting started
 
 To get started, you need themes enabled in Home Assistant.
