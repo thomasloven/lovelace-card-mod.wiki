@@ -1,13 +1,13 @@
 Note: If you mix a non-`-yaml` chunk with a `-yaml` chunk, substitute like this:
 ### First section
-```
+```yaml
   card-mod-root: |
     app-toolbar {
       display: none;
     }
 ```
 ### Second section
-```
+```yaml
   card-mod-root-yaml: |
     paper-tabs$: |
       .not-visible {
@@ -15,7 +15,7 @@ Note: If you mix a non-`-yaml` chunk with a `-yaml` chunk, substitute like this:
       }
 ```
 ### Mixed
-```
+```yaml
   card-mod-root-yaml: |
     paper-tabs$: |
       .not-visible {
@@ -99,8 +99,8 @@ battery-rows:
 
 ![image](https://user-images.githubusercontent.com/1299821/95456406-902fbe80-096f-11eb-91ee-aa222171b8b3.png)
 
-## Put a custom secodary-info text in entities that have a battery
-```
+## Put a custom secondary-info text in entities that have a battery
+```yaml
 custom-secondary:
   card-mod-theme: custom-secondary
   card-mod-row-yaml: |
@@ -118,7 +118,7 @@ custom-secondary:
 
 `.info.text-content` will select only rows that don't already have a secondary-info row.
 ## Make fans spin while on
-```
+```yaml
 fan-spinning:
   card-mod-theme: fan-spinning
   card-mod-card: |
@@ -150,7 +150,7 @@ fan-spinning:
       }
 ```
 ## Force one column for cards
-```
+```yaml
 one-column:
   card-mod-theme: one-column
   card-mod-view: |
@@ -164,7 +164,7 @@ one-column:
 ## Compact header
 ⚠️ This is advanced, make sure you fully understand it before modifying it. Also, this chunk is based off of a [card-mod theme](https://github.com/KTibow/lovelace-light-soft-ui-theme/blob/main/theme.yaml), and this chunk might not be regularly updated.
 This supports uncommenting various items to do stuff like moving it to the bottom, or hiding the overflow menu.
-```
+```yaml
 compact-header:
   card-mod-theme: compact-header
   # Header
