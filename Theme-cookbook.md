@@ -29,8 +29,8 @@ Note: If you mix a non-`-yaml` chunk with a `-yaml` chunk, substitute like this:
 ## Remove top part of header
 
 ```yaml
-no-header:
-  card-mod-theme: no-header
+no-top-header:
+  card-mod-theme: no-top-header
 
   card-mod-root: |
     app-toolbar {
@@ -45,6 +45,19 @@ With only one view
 With multiple views
 
 ![image](https://user-images.githubusercontent.com/1299821/95455284-e865c100-096d-11eb-91c6-d048664e4514.png)
+
+
+## Remove the header fully
+
+```yaml
+no-header:
+  card-mod-theme: no-header
+
+  card-mod-root: |
+    app-header {
+      display: none;
+    }
+```
 
 
 ## Make header transparent and add background to everything
