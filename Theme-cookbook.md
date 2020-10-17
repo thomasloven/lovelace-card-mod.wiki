@@ -304,6 +304,14 @@ compact-header:
       app-toolbar a {
         color: var(--primary-text-color) !important;
       }
+  # Badges and columns
+  card-mod-view-yaml: |
+    hui-masonry-view$: |
+      /*Uncomment this if you want the header on the bottom
+      mwc-fab[title="Add Card"] {
+        bottom: 96px !important;
+      }
+      */
 ```
 With only one view:  
 ![image](https://user-images.githubusercontent.com/10727862/95508102-55c22380-0967-11eb-8b2e-dec8b922ce20.png)  
