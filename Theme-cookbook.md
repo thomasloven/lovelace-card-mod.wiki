@@ -176,9 +176,9 @@ one-column:
 
 ## Compact/Custom header
 
-Card-mod themes can be used to replace much of the functionality that was previously available in the now defunct [custom-header](https://maykar.github.io/custom-header/#configuration/main). Here are a few examples. Others are possible if you find the right CSS properties to tamper with. Hopefully these examples serve as a starting point.
+Card-mod themes can be used to replace much of the functionality that was previously available in the now defunct [custom-header](https://maykar.github.io/custom-header/#configuration/main). Here are a few examples. Others are possible if you find the right CSS properties to change. Hopefully these examples serve as a starting point.
 
-This example gets rid of the <img width="20" alt="image" src="https://user-images.githubusercontent.com/7644023/98288975-d21c4680-1fa7-11eb-9565-9a2d4c42d69b.png"> menu button on the left when viewing on mobile (you can still swipe from the left to open the sidebar), and the title text. 
+This example gets rid of the <img width="20" alt="image" src="https://user-images.githubusercontent.com/7644023/98288975-d21c4680-1fa7-11eb-9565-9a2d4c42d69b.png"> menu button on the left that shows when viewing on mobile (you can still swipe from the left to open the sidebar), and the title text. 
 
 ```
   card-mod-theme: "NAME_OF_YOUR_THEME_HERE"
@@ -188,7 +188,7 @@ This example gets rid of the <img width="20" alt="image" src="https://user-image
         display: none !important;
       }
 ```
-in Custom Header, you would have done this like (compact mode being default behavior built in now in v.117 of Home Assistant)
+In Custom Header, you would have done this like (before compact mode being default behavior in v.117 of Home Assistant)
 ```
 custom_header:
   compact_mode: true
@@ -196,12 +196,11 @@ custom_header:
     menu_hide: true
 ```
 
-This example changes the <img width="20" alt="image" src="https://user-images.githubusercontent.com/7644023/98286011-a008e580-1fa3-11eb-8de9-d784828410e6.png"> overflow menu with a clock while keeping the menu functional. You must have the [time and date](https://www.home-assistant.io/integrations/time_date/) integration enabled and a sensor called ```sensor.time``` enabled for this to work. This is analagous to the feature from custom header
+This example changes the ![screenshot of overflow menu](https://user-images.githubusercontent.com/7644023/98286011-a008e580-1fa3-11eb-8de9-d784828410e6.png) overflow menu with a clock while keeping the menu functional. You must have the [time and date](https://www.home-assistant.io/integrations/time_date/) integration enabled with `sensor.time`.
 
 ```yaml
   card-mod-theme: "NAME_OF_YOUR_THEME_HERE"
-  card-mod-root-yaml: |
-    .: |
+  card-mod-root: |
     mwc-icon-button[slot="trigger"] > ha-svg-icon {
       display: none;
     }
@@ -291,7 +290,7 @@ This would have been similar to (but not exactly the same as) a custom header co
         chevrons: false
 ```
 
-Below is an example of using many different of the custom header type features to create a header that is on the bottom of the screen with changes in colors and removing items like the title and some buttons.
+Below is an example of using many different of the custom header type features to create a header that is on the bottom of the screen with changes in colors and removing items like the title and some buttons. It might help you learn some stuff as well (but you should [learn basic CSS too](w3schools.com/css/))  
 ⚠️ This is advanced, make sure you fully understand it before modifying it. Also, this chunk is based off of a [card-mod theme](https://github.com/KTibow/lovelace-light-soft-ui-theme/blob/main/theme.yaml), <s>and this chunk might not be regularly updated</s> For some reason now it's more frequently updated? Maybe more people [scream at me](https://community.home-assistant.io/t/card-mod-super-charge-your-themes/212176/467?u=ktibow) in the card-mod thread than in the other thread.
 This supports uncommenting various items to do stuff like moving it to the bottom. Scream at @KTibow over there if you want more functionality.
 *that was sarcastic*
@@ -375,10 +374,10 @@ compact-header:
 
 Here are a few other things that can help recreate functionality from custom header.
 
-First, [Version .117 of Home Assistant](https://www.home-assistant.io/blog/2020/10/28/release-117/#compact-header) makes the compact header without a title that made custom header famous the standard default behavior. So if you haven't already, you should upgrade.
+First, [version 0.117 of Home Assistant](https://www.home-assistant.io/blog/2020/10/28/release-117/#compact-header) makes the compact header that made custom header famous default behavior. So if you haven't already, you should upgrade.
 
-The ```hide_tabs``` functionality of Custom Header is now also standard in Home Assistant with the "visibility" tab in the tab editor.
+The `hide_tabs` functionality of Custom Header is now also standard in Home Assistant with the "visibility" tab in the tab editor ([or if you use YAML](https://www.home-assistant.io/lovelace/dashboards-and-views/#visible)_.
 
-If you want to hide the header or sidebar completely, the creator of Custom Header is still supporting his [Kiosk Mode](https://github.com/maykar/kiosk-mode) addon.
+If you want to hide the header or sidebar completely, the creator of Custom Header has a [Kiosk Mode](https://github.com/maykar/kiosk-mode) plugin as well.
 
 
