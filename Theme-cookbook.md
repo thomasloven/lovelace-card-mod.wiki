@@ -196,7 +196,7 @@ custom_header:
     menu_hide: true
 ```
 
-This example changes the ![](https://user-images.githubusercontent.com/7644023/98286011-a008e580-1fa3-11eb-8de9-d784828410e6.png) overflow menu with a clock while keeping the menu functional. You must have the [time and date](https://www.home-assistant.io/integrations/time_date/) integration enabled and a sensor called ```sensor.time``` enabled for this to work. This is analagous to the feature from custom header
+This example changes the <img width="20" alt="image" src="https://user-images.githubusercontent.com/7644023/98286011-a008e580-1fa3-11eb-8de9-d784828410e6.png"> overflow menu with a clock while keeping the menu functional. You must have the [time and date](https://www.home-assistant.io/integrations/time_date/) integration enabled and a sensor called ```sensor.time``` enabled for this to work. This is analagous to the feature from custom header
 
 ```yaml
   card-mod-theme: "NAME_OF_YOUR_THEME_HERE"
