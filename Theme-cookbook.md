@@ -176,7 +176,7 @@ one-column:
 
 ## Compact/Custom header
 
-Card-mod themes can be used to replace much of the functionality that was previously available in the now defunct [custom-header](https://maykar.github.io/custom-header/#configuration/main). Here are a few examples. Others are possible if you find the right CSS properties to tamper with. Hopefully these examples serve as a starting point..
+Card-mod themes can be used to replace much of the functionality that was previously available in the now defunct [custom-header](https://maykar.github.io/custom-header/#configuration/main). Here are a few examples. Others are possible if you find the right CSS properties to tamper with. Hopefully these examples serve as a starting point.
 
 This example gets rid of the <img width="20" alt="image" src="https://user-images.githubusercontent.com/7644023/98288975-d21c4680-1fa7-11eb-9565-9a2d4c42d69b.png"> menu button on the left when viewing on mobile (you can still swipe from the left to open the sidebar), and the title text. 
 
@@ -258,13 +258,12 @@ This conditional styling by user is similar to the custom header config
         user: kiosk
 ```
 
-This example does some changes that are applied specifically to a mobile device that's in portrait orientation. It removes the overflow menu and makes the chevrons only appear when needed.
+This example does some changes that are applied specifically to all browsers in portrait orientation. It removes the overflow menu and chevrons.
 
 ```
   card-mod-theme: "NAME_OF_YOUR_THEME_HERE"
   card-mod-root-yaml: |
     .: |
-      /* This hides the help button, menu button and title */
       ha-menu-button {
         display: none !important;
       }
