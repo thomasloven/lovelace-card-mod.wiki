@@ -291,7 +291,8 @@ This would have been similar to (but not exactly the same as) a custom header co
         chevrons: false
 ```
 
-Below is an example of using many different of the custom header type features to create a header that is on the bottom of the screen with changes in colors and removing items like the title and some buttons.  ⚠️ This is advanced, make sure you fully understand it before modifying it. Also, this chunk is based off of a [card-mod theme](https://github.com/KTibow/lovelace-light-soft-ui-theme/blob/main/theme.yaml), <s>and this chunk might not be regularly updated</s> For some reason now it's more frequently updated? Maybe more people [scream at me](https://community.home-assistant.io/t/card-mod-super-charge-your-themes/212176/467?u=ktibow) in the card-mod thread than in the other thread.
+Below is an example of using many different of the custom header type features to create a header that is on the bottom of the screen with changes in colors and removing items like the title and some buttons.
+⚠️ This is advanced, make sure you fully understand it before modifying it. Also, this chunk is based off of a [card-mod theme](https://github.com/KTibow/lovelace-light-soft-ui-theme/blob/main/theme.yaml), <s>and this chunk might not be regularly updated</s> For some reason now it's more frequently updated? Maybe more people [scream at me](https://community.home-assistant.io/t/card-mod-super-charge-your-themes/212176/467?u=ktibow) in the card-mod thread than in the other thread.
 This supports uncommenting various items to do stuff like moving it to the bottom. Scream at @KTibow over there if you want more functionality.
 *that was sarcastic*
 ```yaml
@@ -368,12 +369,6 @@ compact-header:
       }
       */
 ```
-With only one view:  
-![image](https://user-images.githubusercontent.com/10727862/95508102-55c22380-0967-11eb-8b2e-dec8b922ce20.png)  
-With multiple views:
-![image](https://user-images.githubusercontent.com/10727862/95508175-712d2e80-0967-11eb-9511-2ecb6ba486d9.png)
-In edit mode:
-![image](https://user-images.githubusercontent.com/10727862/96283867-a9e58d00-0f91-11eb-9baa-f943f2530157.png)
 
 
 **Other components that can replace some of custom header's functionality**
@@ -382,7 +377,7 @@ Here are a few other things that can help recreate functionality from custom hea
 
 First, [Version .117 of Home Assistant](https://www.home-assistant.io/blog/2020/10/28/release-117/#compact-header) makes the compact header without a title that made custom header famous the standard default behavior. So if you haven't already, you should upgrade.
 
-The ```hide_tabs``` functionality of Custom Header is now also standard in homeassistant with the ```visible:``` option found in the [dashboard configuration](https://www.home-assistant.io/lovelace/dashboards-and-views/#visible) of your lovelace dashboards.
+The ```hide_tabs``` functionality of Custom Header is now also standard in Home Assistant with the "visibility" tab in the tab editor.
 
 If you want to hide the header or sidebar completely, the creator of Custom Header is still supporting his [Kiosk Mode](https://github.com/maykar/kiosk-mode) addon.
 
