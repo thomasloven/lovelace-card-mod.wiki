@@ -380,5 +380,7 @@ The `hide_tabs` functionality of Custom Header is now also standard in Home Assi
 
 If you want to hide the header or sidebar completely, the creator of Custom Header has a [Kiosk Mode](https://github.com/maykar/kiosk-mode) plugin as well.
 
-If you'd like to remove the mic button from your header as was done with the ```voice_hide: true``` option in Custom Header, simply go to your configuration.yaml and remove the following line:
+If you'd like to remove the mic button from your header as was done with the ```voice_hide: true``` option in Custom Header, simply go to your configuration.yaml and remove or comment out the following line:
+
+
 ```conversation:```
