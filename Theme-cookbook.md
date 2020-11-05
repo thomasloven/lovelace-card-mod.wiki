@@ -376,7 +376,7 @@ Here are a few other things that can help recreate functionality from custom hea
 
 First, [version 0.117 of Home Assistant](https://www.home-assistant.io/blog/2020/10/28/release-117/#compact-header) makes the compact header that made custom header famous default behavior. So if you haven't already, you should upgrade.
 
-The `hide_tabs` functionality of Custom Header is now also standard in Home Assistant with the "visibility" tab in the tab editor ([or if you use YAML](https://www.home-assistant.io/lovelace/dashboards-and-views/#visible)_.
+The `hide_tabs` functionality of Custom Header is now also standard in Home Assistant with the "visibility" tab in the tab editor ([or if you use YAML](https://www.home-assistant.io/lovelace/dashboards-and-views/#visible)).
 
 If you want to hide the header or sidebar completely, the creator of Custom Header has a [Kiosk Mode](https://github.com/maykar/kiosk-mode) plugin as well.
 
