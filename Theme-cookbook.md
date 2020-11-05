@@ -174,7 +174,7 @@ one-column:
     }
 ```
 
-## Compact header
+## Compact/Custom header
 
 Card-mod themes can be used to replace much of the functionality that was previously available in the now defunct [custom-header](https://maykar.github.io/custom-header/#configuration/main). Here are a few examples. Others are possible if you find the right CSS properties to tamper with. Hopefully these examples serve as a starting point..
 
