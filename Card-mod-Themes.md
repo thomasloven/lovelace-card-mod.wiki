@@ -239,7 +239,7 @@ Card-mod themes gives you access to three more things to style via `card-mod-<th
 ![image](https://user-images.githubusercontent.com/1299821/95453910-f9adce00-096b-11eb-9c50-2528355e1f70.png)
 This can be used to e.g. change the spacing between cards, or move the badges to a column at the left of the screen.
 
-`root` applies styles rooted in the shadowRoot of the `hu-root` element which contain the header bar:
+`root` applies styles rooted in the shadowRoot of the `hui-root` element which contain the header bar:
 ![image](https://user-images.githubusercontent.com/1299821/95454072-3a0d4c00-096c-11eb-9304-52d2be7e2ce7.png)
 This can be used to style or remove the header bar.
 
