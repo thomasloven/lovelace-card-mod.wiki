@@ -196,7 +196,7 @@ custom_header:
     menu_hide: true
 ```
 
-This example changes the <img width="20" alt="image" src="https://user-images.githubusercontent.com/7644023/98286011-a008e580-1fa3-11eb-8de9-d784828410e6.png"> overflow menu with a clock while keeping the menu functional. You must have the [time and date](https://www.home-assistant.io/integrations/time_date/) integration enabled with `sensor.time`.
+This example changes the <img width="20" alt="image" src="https://user-images.githubusercontent.com/7644023/98286011-a008e580-1fa3-11eb-8de9-d784828410e6.png"> overflow menu with a clock while keeping the menu functional (click on the time to open the menu). You must have the [time and date](https://www.home-assistant.io/integrations/time_date/) integration enabled with `sensor.time`.
 
 ```yaml
   card-mod-theme: "NAME_OF_YOUR_THEME_HERE"
@@ -225,7 +225,7 @@ In custom header, doing the same thing would have looked like this
           options: '{{ dayNameShort }}, {{ dayNum }} {{ monthNameShort }}       {{ hours24LZ }}:{{ minutesLZ }}'
 ```
 
-If we want, we can also make the clock conditional to a specific user. In this example we will replace the overflow menu with a clock only for the 'kiosk' user. The template conditional statement ```{% if user == 'USERNAME' %}```can be used to make conditional formatting for different elements of your theme specific to the logged in user.
+If we want, we can also make the clock conditional to a specific user. In this example we will replace the overflow menu with a clock only for the 'kiosk' user. The template conditional statement `{% if user == 'USERNAME' %}`can be used to make conditional formatting for different elements of your theme specific to the logged in user.
 
 ```yaml
   card-mod-theme: "NAME_OF_YOUR_THEME_HERE"
@@ -252,14 +252,14 @@ If we want, we can also make the clock conditional to a specific user. In this e
 ```
 
 This conditional styling by user is similar to the custom header config
-```
+```yaml
     - conditions:
         user: kiosk
 ```
 
 This example does some changes that are applied specifically to all browsers in portrait orientation. It removes the overflow menu and chevrons.
 
-```
+```yaml
   card-mod-theme: "NAME_OF_YOUR_THEME_HERE"
   card-mod-root-yaml: |
     .: |
@@ -280,7 +280,7 @@ This example does some changes that are applied specifically to all browsers in 
       }
 ```
 
-This would have been similar to (but not exactly the same as) a custom header config of:
+This would have been similar to (but not exactly the same as*) a custom header config of:
 ```
     - conditions:
         template: "{{ 'iPhone' in userAgent or 'iOS' in userAgent }}"
@@ -289,11 +289,11 @@ This would have been similar to (but not exactly the same as) a custom header co
         options_hide: true
         chevrons: false
 ```
+*In custom header, this would check if when you loaded the page, you told the website that you're running on an iOS device. In card-mod, this just checks if your height is greater than your width (so it would trigger if you resized your browser to portrait mode).
 
 Below is an example of using many different of the custom header type features to create a header that is on the bottom of the screen with changes in colors and removing items like the title and some buttons. It might help you learn some stuff as well (but you should [learn basic CSS too](w3schools.com/css/))  
-⚠️ This is advanced, make sure you fully understand it before modifying it. Also, this chunk is based off of a [card-mod theme](https://github.com/KTibow/lovelace-light-soft-ui-theme/blob/main/theme.yaml), <s>and this chunk might not be regularly updated</s> For some reason now it's more frequently updated? Maybe more people [scream at me](https://community.home-assistant.io/t/card-mod-super-charge-your-themes/212176/467?u=ktibow) in the card-mod thread than in the other thread.
+⚠️ This is advanced, make sure you fully understand it before modifying it. Also, this chunk is based off of a [card-mod theme](https://github.com/KTibow/lovelace-light-soft-ui-theme/blob/main/theme.yaml), <s>and this chunk might not be regularly updated</s> For some reason now it's more frequently updated? Maybe more people [remind me](https://community.home-assistant.io/t/card-mod-super-charge-your-themes/212176/467?u=ktibow) in the card-mod thread than in the other thread.
 This supports uncommenting various items to do stuff like moving it to the bottom. Scream at @KTibow over there if you want more functionality.
-*that was sarcastic*
 ```yaml
 compact-header:
   card-mod-theme: compact-header
@@ -380,7 +380,8 @@ The `hide_tabs` functionality of Custom Header is now also standard in Home Assi
 
 If you want to hide the header or sidebar completely, the creator of Custom Header has a [Kiosk Mode](https://github.com/maykar/kiosk-mode) plugin as well.
 
-If you'd like to remove the mic button from your header as was done with the ```voice_hide: true``` option in Custom Header, simply go to your configuration.yaml and remove or comment out the following line:
+If you'd like to remove the mic button from your header as was done with the `voice_hide: true` option in Custom Header, remove Almond from your list of configured integrations. Or if you use `configuration.yaml`, remove this line:
 
-
-```conversation:```
+```yaml
+conversation:
+```
