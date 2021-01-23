@@ -289,9 +289,10 @@ This would have been similar to (but not exactly the same as*) a custom header c
         options_hide: true
         chevrons: false
 ```
-*In custom header, this would check if when you loaded the page, you told the website that you're running on an iOS device. In card-mod, this just checks if your height is greater than your width (so it would trigger if you resized your browser to portrait mode).
+*In custom header, this would check if when you loaded the page, you told the website that you're running on an iOS device. In card-mod, this just checks if your height is greater than your width (so it would trigger if you resized your desktop browser to portrait mode).
 
-Below is an example of using many different of the custom header type features to create a header that is on the bottom of the screen with changes in colors and removing items like the title and some buttons. It might help you learn some stuff as well (but you should [learn basic CSS too](w3schools.com/css/))  
+### Combined header items
+Below is an example of using many different of the custom header type features to create a header that is on the bottom of the screen with changes in colors and removing items like the title and some buttons. It might help you learn some stuff as well (but you should [learn basic CSS too](w3schools.com/css/)).  
 ⚠️ This is advanced, make sure you fully understand it before modifying it. Also, this chunk is based off of a [card-mod theme](https://github.com/KTibow/lovelace-light-soft-ui-theme/blob/main/theme.yaml), <s>and this chunk might not be regularly updated</s> For some reason now it's more frequently updated? Maybe more people [remind me](https://community.home-assistant.io/t/card-mod-super-charge-your-themes/212176/467?u=ktibow) in the card-mod thread than in the other thread.
 This supports uncommenting various items to do stuff like moving it to the bottom. Scream at @KTibow over there if you want more functionality.
 ```yaml
