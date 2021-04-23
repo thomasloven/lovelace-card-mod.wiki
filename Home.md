@@ -1,3 +1,3 @@
 Over in the [Home Assistant Forums](https://community.home-assistant.io/) the user [Ildar Gabdullin](https://community.home-assistant.io/u/Ildar_Gabdullin) has made a number of really excellent posts with guides on how to use card-mod to do a lot of common modifications to all kinds of lovelace cards.
 
-[Check it out here](https://community.home-assistant.io/t/card-mod-add-css-styles-to-any-lovelace-card/120744/1394)
+[Check it out here](https://community.home-assistant.io/t/card-mod-add-css-styles-to-any-lovelace-card/120744/1396)
