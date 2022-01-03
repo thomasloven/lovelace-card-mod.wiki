@@ -196,25 +196,30 @@ custom_header:
     menu_hide: true
 ```
 
-This example changes the <img width="20" alt="image" src="https://user-images.githubusercontent.com/7644023/98286011-a008e580-1fa3-11eb-8de9-d784828410e6.png"> overflow menu with a clock while keeping the menu functional (click on the time to open the menu). You must have the [time and date](https://www.home-assistant.io/integrations/time_date/) integration enabled with `sensor.time`.
+This example changes the <img width="20" alt="image" src="https://user-images.githubusercontent.com/7644023/98286011-a008e580-1fa3-11eb-8de9-d784828410e6.png"> overflow menu with a clock while keeping the menu functional (click on the time to open the menu). You must have the [time and date](https://www.home-assistant.io/integrations/time_date/) integration enabled with `sensor.time`. In order to use ```position:absolute```, you will have to start with a large value for width, such as 400px and then reduce it until you get it into the correct position on the right of the screen (example shown below is for date and time). If you have something short you'd like to use instead of the menu button, you can try using ```position:relative``` instead, which can correctly position it without the width parameter, but leaves you with a small box so only works for a small item like a clock with no date.
 
 ```yaml
   card-mod-theme: "NAME_OF_YOUR_THEME_HERE"
   card-mod-root: |
-    mwc-icon-button[slot="trigger"] > ha-svg-icon {
-      display: none;
+    ha-button-menu::before {
+    content: "{{states('sensor.time_formatted')}}";
+    color: var(--text-primary-color);
+    visibility: visible;
+    position: absolute;
+    font-size: 20px;
+    width: 230px;
+    top: 13px;
+    right: 0px;
+
     }
 
-    mwc-icon-button[slot="trigger"]::after {
-      font-size: 22px;
-      height: 20px; 
-      width: 100px;
-      margin-left: 0px;
-      margin-right: 0px;
-      content: "{{ states('sensor.time') }}";
-      position: absolute;
-      top: 14px;
-      right: 0px;
+    ha-menu-button {
+      display: none !important;
+    }
+
+
+    ha-button-menu {
+      color: transparent;
     }
 ```
 
