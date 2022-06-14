@@ -303,10 +303,10 @@ This supports uncommenting various items to do stuff like moving it to the botto
 ```yaml
 compact-header:
   card-mod-theme: compact-header
-  header-height: 48px # Change this to 0px for header on the bottom. You're 1/3 there.
+  header-height: 48px
   card-mod-root-yaml: |
     paper-tabs$: |
-      /* Uncomment this for header on the bottom. You're 2/3 there.
+      /* Uncomment this for header on the bottom. You're 1/3 there.
       #selectionBar {
         bottom: unset !important;
       }
@@ -366,13 +366,21 @@ compact-header:
       app-header.edit-mode > div {
         padding-left: 5px;
       }
-      /* Uncomment this for header on the bottom. You're 3/3 there.
+      /* Uncomment this for header on the bottom. You're 2/3 there.
       app-header {
         top: calc(100vh - 60px) !important;
         bottom: 0 !important;
         transform: unset !important;
       }
       */
+  
+  /* Uncomment this to move the main content up to fill the gap left by the shifted header. You're 3/3 there.
+  card-mod-view-yaml: |
+          .: |
+            hui-view {
+              transform: translate3d(0px, -60px, 0px);
+            }
+            */
 ```
 
 
