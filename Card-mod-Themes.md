@@ -165,11 +165,11 @@ Just like normal, you can use Jinja2 templating to process the styles:
 red-theme:
   card-mod-theme: red-theme
   ...
-    card-mod-row: |
-        :host {
-            display: block;
-            border: 1px solid {% if is_state(config.entity, 'on') %} red {% else %} black {% endif %};
-        }
+  card-mod-row: |
+      :host {
+          display: block;
+          border: 1px solid {% if is_state(config.entity, 'on') %} red {% else %} black {% endif %};
+      }
 ```
 
 ![image](https://user-images.githubusercontent.com/1299821/95449494-29a5a300-0965-11eb-870b-b1844bfd4d88.png)
@@ -181,14 +181,14 @@ Since version 2.0.2 Card-mod lets you set a CSS class to cards, rows, badges and
 red-theme:
   card-mod-theme: red-theme
   ...
-    card-mod-row: |
-        ...
-        :host(.teal) {
-          background: teal;
-        }
-        :host(.purple) {
-          background: purple;
-        }
+  card-mod-row: |
+      ...
+      :host(.teal) {
+        background: teal;
+      }
+      :host(.purple) {
+        background: purple;
+      }
 ```
 
 ```yaml
@@ -196,9 +196,11 @@ type: entities
 entities:
   - entity: light.bed_light
   - entity: light.ceiling_lights
-    class: teal
+    card_mod:
+      class: teal
   - entity: light.kitchen_lights
-    class: purple
+    card_mod:
+      class: purple
 ```
 
 ![image](https://user-images.githubusercontent.com/1299821/95453142-9e2f1080-096a-11eb-81b4-edd5268c0745.png)
