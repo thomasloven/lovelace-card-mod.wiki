@@ -245,6 +245,8 @@ Those are:
 - `dialog` (since v4.0.0)
 - `config` (since v4.0.0)
 - `developer-tools` (since v4.0.0)
+- `panel-custom` (since v4.0.0) _iFrame custom panels not supported_
+- `top-app-bar-fixed` (since v4.0.0) _Useful if theming `config` as `top-app-bar-fixed` is its own thing_
 
 > NOTE: `dialog` does not include `more-info` which is its own thing.
 
