@@ -235,7 +235,18 @@ Note that while the value of the `card-mod-<thing>-yaml` variable is actually ya
 
 ## Special theme variables
 
-Card-mod themes gives you access to three more things to style via `card-mod-<thing>` and `card-mod-<thing>-yaml`. Those are `view`, `root` and `more-info`.
+Card-mod themes gives you access to more things to style via `card-mod-<thing>` and `card-mod-<thing>-yaml`. 
+
+Those are:
+- `view`
+- `root`
+- `more-info`
+- `sidebar`
+- `dialog` (since v4.0.0)
+- `config` (since v4.0.0)
+- `developer-tools` (since v4.0.0)
+
+> NOTE: `dialog` does not include `more-info` which is its own thing.
 
 `view` applies styles rooted in the `hui-view` element which contains the lovelace cards and badges:
 ![image](https://user-images.githubusercontent.com/1299821/95453910-f9adce00-096b-11eb-9c50-2528355e1f70.png)
@@ -248,3 +259,5 @@ This can be used to style or remove the header bar.
 `more-info` applies styles rooted in the `ha-dialog` element of `more-info` dialogs:
 ![image](https://user-images.githubusercontent.com/1299821/95454251-7e005100-096c-11eb-8a7b-08931376235e.png)
 This can be used to style elements in the more-info dialog or its backdrop.
+
+`dialog` applies to styles rooted in the dialog element of dialogs which may be `ha-dialog`, `ha-md-dialog`, `ha-wa-dialog` or `drawer` (notification uses dialog with element thing `drawer`. The Home Assistant dialog manager places dialogs in the shadowRoot of the top `\<home-assistant\>` element. The active dialog will be the last child of the shadowRoot. To view what dialog you wish to target, review the last child of this shadowRoot node.
