@@ -420,7 +420,7 @@ The theme code below will only style the restart dialog red with white text, lea
 ```yaml
   card-mod-dialog-yaml: |
     .: |
-      {% set confirmText = params.confirmText if 'confirmText' in params %}
+      {% set confirmText = params.confirmText if 'confirmText' in params else '' %}
       {% if confirmText == 'Restart' %}
       ha-md-dialog.type-dialog-box[type="alert"] {
         --card-background-color: red;
