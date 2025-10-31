@@ -399,3 +399,32 @@ If you'd like to remove the mic button from your header as was done with the `vo
 ```yaml
 conversation:
 ```
+
+## Alert dialogs
+
+Alert dialogs are themed by `card-mod-dialog`. Alert dialogs are a standard Home Assistant dialog-box with attribute `type=alert`. With this in mind you can add the following to your theme to style all alert dialog orange with white text.
+
+```yaml
+  card-mod-dialog-yaml: |
+    .: |
+      ha-md-dialog.type-dialog-box[type="alert"] {
+        --card-background-color: orange;
+        --primary-text-color: white;
+      }
+```
+
+Dialogs also have `params` variable available for use in templates. An alert dialog box may have attributes of `text`, `confirmText`, `title` etc. available in params so you can use these in a template if you need to target your dialog further. NOTE: These params may not exist so your template needs to deal with the attributes not being available in `params`. Also any text is localized. Localization keys are not available as the localization is done before the dialog is called.
+
+The theme code below will only style the restart dialog red with white text, leaving others unchanged.
+
+```yaml
+  card-mod-dialog-yaml: |
+    .: |
+      {% set confirmText = params.confirmText if 'confirmText' in params %}
+      {% if confirmText == 'Restart' %}
+      ha-md-dialog.type-dialog-box[type="alert"] {
+        --card-background-color: red;
+        --primary-text-color: white;
+      }
+      {% endif %}
+```
