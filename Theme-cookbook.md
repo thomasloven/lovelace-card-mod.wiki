@@ -402,14 +402,12 @@ conversation:
 
 ## Alert dialogs (since v4.0.0)
 
-*Alert dialogs have changed and as of Home Assistant 2026.1 they use ha-wa-dialog. As such the guide below needs updating once updated styling has been tested.*
-
 Alert dialogs are themed by `card-mod-dialog`. Alert dialogs are a standard Home Assistant dialog-box with attribute `type=alert`. With this in mind you can add the following to your theme to style all alert dialog orange with white text.
 
 ```yaml
   card-mod-dialog-yaml: |
     .: |
-      ha-md-dialog.type-dialog-box[type="alert"] {
+      ha-wa-dialog.type-dialog-box[type="alert"] {
         --card-background-color: orange;
         --primary-text-color: white;
       }
@@ -424,7 +422,7 @@ The theme code below will only style the restart dialog red with white text, lea
     .: |
       {% set confirmText = params.confirmText if 'confirmText' in params else '' %}
       {% if confirmText == 'Restart' %}
-      ha-md-dialog.type-dialog-box[type="alert"] {
+      ha-wa-dialog.type-dialog-box[type="alert"] {
         --card-background-color: red;
         --primary-text-color: white;
       }
